@@ -1,0 +1,27 @@
+# Copy this into your application's .github/workflows/ and adjust the trigger.
+name: Signup email check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signup-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      # Copy ci_signup.py and examples/trigger_signup.py into your app repo,
+      # or check out this example repo separately. The staging signup endpoint
+      # must send the test email and accept POST JSON with an email field.
+      - name: Check the signup email
+        env:
+          INBOXIT_API_KEY: ${{ secrets.INBOXIT_TEST_API_KEY }}
+          INBOXIT_WORKSPACE_ID: ${{ vars.INBOXIT_WORKSPACE_ID }}
+          SIGNUP_URL: ${{ vars.STAGING_SIGNUP_URL }}
+        run: >-
+          python ci_signup.py --subject "Verify your account"
+          --expected-text "Welcome" --timeout 120 --
+          python examples/trigger_signup.py
