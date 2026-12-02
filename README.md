@@ -7,7 +7,7 @@
 
 Create a temporary Sandbox inbox and confirm that an email from your app arrived.
 
-[Watch the 32-second walkthrough](assets/inboxit-devops-walkthrough.mp4) — a silent visual guide made from real demo-workspace screens. Addresses are hidden.
+[Watch the 20-second walkthrough](assets/inboxit-devops-walkthrough.mp4) — a narrated demo recorded in an isolated local sandbox, with animated callouts and sample email.
 
 ## Quickstart
 
