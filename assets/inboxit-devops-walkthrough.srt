@@ -1,0 +1,49 @@
+1
+00:00:00,000 --> 00:00:06,408
+Let's walk through testing a signup email with InboxIt DevOps. We're
+using a safe, local sandbox.
+
+2
+00:00:06,732 --> 00:00:13,769
+From Testing, select Instant test inbox. This is a temporary address for
+checking emails your application sends.
+
+3
+00:00:14,210 --> 00:00:20,362
+Open Inbox options. Give the test a clear name, and choose how long the
+address should remain available.
+
+4
+00:00:20,873 --> 00:00:29,128
+Now create the inbox. Once it is ready, you can copy its address into
+your application's signup or password reset flow.
+
+5
+00:00:29,731 --> 00:00:37,719
+For this demo, a local test sender sends a verification email to the new
+address. Nothing is delivered over the internet.
+
+6
+00:00:38,161 --> 00:00:48,411
+When the email appears, open it to check the sender, subject, and
+message. InboxIt also surfaces the detected verification code.
+
+7
+00:00:49,015 --> 00:00:55,832
+Next, let's look at the GitHub example. It creates an inbox and begins
+waiting before it runs your signup trigger.
+
+8
+00:00:56,273 --> 00:01:02,948
+The script checks for a matching subject and optional text. It cleans up
+the temporary inbox after the check.
+
+9
+00:01:03,390 --> 00:01:11,992
+In GitHub Actions, store a scoped workspace API key as a secret, and
+configure your workspace ID and staging signup URL.
+
+10
+00:01:12,433 --> 00:01:18,481
+That's the full test workflow. Use the DevOps repository for the example
+and setup instructions.

@@ -2,10 +2,18 @@ import argparse
 import json
 import os
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import UUID
 
 API = "https://api.inboxit.wtf/api/v2"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+OPENER = build_opener(NoRedirect())
 
 
 def request(path, body=None, request_id=None):
@@ -17,7 +25,7 @@ def request(path, body=None, request_id=None):
     if body is not None:
         payload = json.dumps(body).encode()
         headers.update({"Content-Type": "application/json", "Idempotency-Key": request_id})
-    with urlopen(Request(API + path, data=payload, headers=headers), timeout=10) as response:
+    with OPENER.open(Request(API + path, data=payload, headers=headers), timeout=10) as response:
         return json.load(response)
 
 
